@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>2026年第三届羽你So Happy羽毛球友谊赛</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background:#f4f6fb;
+}
+
+/* 顶部 */
+.header{
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  color:white;
+  text-align:center;
+  padding:22px 12px;
+}
+
+.title{ font-size:20px; font-weight:bold; }
+.subtitle{ font-size:13px; opacity:0.9; }
+
+/* 按钮 */
+.btn-main{
+  margin:18px auto;
+  display:block;
+  width:90%;
+  padding:18px;
+  font-size:20px;
+  border:none;
+  border-radius:16px;
+  color:white;
+  font-weight:bold;
+  background: linear-gradient(90deg,#ff4d4f,#ff7a45,#ff9f1c);
+  cursor:pointer;
+}
+
+/* ⭐ 关键：4+3布局 */
+.container{
+  display:grid;
+  grid-template-columns: repeat(4, 1fr); /* 第一行4个 */
+  gap:12px;
+  padding:12px;
+}
+
+/* 第5个开始自动换行形成3个 */
+.card{
+  background:white;
+  border-radius:14px;
+  padding:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.06);
+  display:none;
+  animation: fadeIn .4s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:translateY(10px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* 手机适配（关键） */
+@media (max-width: 768px){
+  .container{
+    grid-template-columns: repeat(2, 1fr); /* 手机自动2列 */
+  }
+}
+
+/* 标题条 */
+.card-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 10px;
+  border-radius:10px;
+  color:white;
+  font-weight:bold;
+  font-size:13px;
+}
+
+/* 渐变色 */
+.c1{ background:linear-gradient(90deg,#ff4d4f,#ff7a45);}
+.c2{ background:linear-gradient(90deg,#fa8c16,#ffd666);}
+.c3{ background:linear-gradient(90deg,#fadb14,#52c41a);}
+.c4{ background:linear-gradient(90deg,#52c41a,#13c2c2);}
+.c5{ background:linear-gradient(90deg,#13c2c2,#1677ff);}
+.c6{ background:linear-gradient(90deg,#1677ff,#722ed1);}
+.c7{ background:linear-gradient(90deg,#722ed1,#eb2f96);}
+
+.item{
+  font-size:12px;
+  margin-top:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="title">2026年第三届羽你So Happy羽毛球友谊赛</div>
+  <div class="subtitle">分组</div>
+</div>
+
+<button class="btn-main" onclick="startReveal()">🎲 开始抽签</button>
+
+<div id="container" class="container"></div>
+
+<script>
+
+const leaders = ["New哥","小鹿","狗哥","小金","早点睡","楠哥","fan"];
+
+function shuffle(arr){
+  return arr.sort(()=>Math.random()-0.5);
+}
+
+function assign(pool){
+  let arr = shuffle([...pool]);
+  let groups = Array.from({length:7},()=>[]);
+  arr.forEach((x,i)=>groups[i%7].push(x));
+  return groups;
+}
+
+let data = [];
+
+function build(){
+
+  let male3 = assign(["Soso","鸡哥","巧克力","冯小光","DT","空城计","阿盛","阿峰","阳光哥","毛毛","建辉","Stan","宇挺","Jim"]);
+
+  let male35 = assign(["小鸡毛","雪糕","杰尼龟","b明","牛马D","f","子夜","简木","linbinbin","葉","山丘尔","邵景","峰","x"]);
+
+  let female25 = assign(["何呵呵","霞","小猿","考拉","灿灿","Dannie","阿木木"]);
+
+  let female3 = assign(["羽雨","YI","妮子","青","麦当劳","丰瑜","匪鸡则鸣"]);
+
+  let female35 = assign(["丹丹","小灿烂","夏天的风","玲玲","一塊燒肉","魔女","17"]);
+
+  data = [];
+
+  for(let i=0;i<7;i++){
+    data.push({
+      leader: leaders[i],
+      male3: male3[i].join("、"),
+      male35: male35[i].join("、"),
+      f25: female25[i][0],
+      f3: female3[i][0],
+      f35: female35[i][0],
+      color: "c"+(i+1)
+    });
+  }
+}
+
+function startReveal(){
+  build();
+  document.getElementById("container").innerHTML = "";
+
+  let i = 0;
+
+  function next(){
+    if(i >= data.length) return;
+
+    let g = data[i];
+
+    let el = document.createElement("div");
+    el.className = "card";
+    el.style.display = "block";
+
+    el.innerHTML = `
+      <div class="card-title ${g.color}">
+        T${i+1} ｜ ${g.leader}
+      </div>
+      <div class="item">男3：${g.male3}</div>
+      <div class="item">男3.5：${g.male35}</div>
+      <div class="item">女2.5：${g.f25}</div>
+      <div class="item">女3：${g.f3}</div>
+      <div class="item">女3.5：${g.f35}</div>
+    `;
+
+    document.getElementById("container").appendChild(el);
+
+    i++;
+    setTimeout(next, 600);
+  }
+
+  next();
+}
+
+</script>
+
+</body>
+</html>
